@@ -1,0 +1,315 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap');
+
+/* --- Identidad: El Túnel del Cómic (paleta manga/anime) --- */
+:root {
+    --bg-color: #0b0f1a;         /* fondo general: night sky */
+    --surface: #0f1724;          /* cards surface */
+    --card-glow: rgba(163, 69, 255, 0.12);
+    --accent-neon: linear-gradient(90deg,#FF6FD8 0%, #8DE4FF 50%, #C780E8 100%);
+    --accent-strong: #FF6FD8;    /* neon pink */
+    --accent-cyan: #8DE4FF;
+    --muted: #98A0B3;
+    --text: #EEF2FF;
+    --text-dim: #B8C0D6;
+    --card-bg: #0f1626;          /* slightly lighter than bg */
+    --success: #6FE3B4;
+    --danger: #FF7A7A;
+    --font-display: 'Kanit', sans-serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-body);
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(199,110,255,0.06), transparent),
+                radial-gradient(1000px 500px at 90% 85%, rgba(141,228,255,0.03), transparent),
+                var(--bg-color);
+    color: var(--text);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+.app-container { display:flex; width:100%; min-height:100vh; }
+
+/* --- 1. Navegación Vertical (MODIFICADA) --- */
+.v-navbar {
+    width: 110px;
+    background: linear-gradient(180deg, rgba(255,111,216,0.06), rgba(141,228,255,0.03));
+    display: flex; flex-direction: column; align-items: center; padding: 22px 10px;
+    border-radius: 18px; margin: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    height: calc(100vh - 40px); justify-content: flex-start;
+}
+
+/* Avatar en la barra (diseño de foto) */
+.v-nav-profile { width: 64px; height:64px; border-radius:12px; overflow:hidden; margin-bottom:24px; background:linear-gradient(180deg,#161826, #0b1220); box-shadow:0 8px 24px rgba(0,0,0,0.6); }
+.v-nav-profile img { width:100%; height:100%; object-fit:cover; filter: saturate(1.05) contrast(1.02); }
+
+/* Grupo principal de iconos (diseño de foto) */
+.v-nav-main-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px; /* Espacio entre óvalos */
+}
+
+.v-nav-item { font-size:18px; color:var(--muted); cursor:pointer; transition: all .22s; width:64px; height:44px; border-radius:12px; display:flex; justify-content:center; align-items:center; background:transparent; }
+.v-nav-item:hover { color:var(--text); background: linear-gradient(90deg, rgba(255,111,216,0.12), rgba(141,228,255,0.06)); box-shadow: 0 6px 18px rgba(199,110,255,0.06); transform: translateY(-2px); }
+.v-nav-item.active { color: var(--text); background: var(--accent-neon); box-shadow: 0 8px 28px var(--card-glow); }
+
+.v-nav-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    margin-top: auto; /* Empuja el botón al fondo */
+}
+
+/* Botón Subscribe (diseño cilíndrico de foto) */
+.subscribe-btn { background: var(--accent-neon); color: white; border:none; width:64px; height:84px; border-radius:18px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer; box-shadow: 0 12px 30px rgba(199,110,255,0.12); }
+
+.subscribe-btn i {
+    font-size: 18px;
+    margin-bottom: 3px;
+}
+
+.subscribe-btn span {
+    writing-mode: vertical-rl; /* Texto vertical */
+    text-orientation: mixed;
+    transform: rotate(180deg); /* Para que se lea de abajo a arriba */
+}
+
+/* --- 2. Contenido Principal --- */
+.main-content { flex:1; padding:26px 42px; overflow-y:auto; }
+
+/* --- Header (CORREGIDO) --- */
+.main-header { display:flex; align-items:center; margin-bottom:22px; gap:20px; }
+/* REGLA .header-profile ELIMINADA */
+
+.search-bar { display:flex; align-items:center; background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); border-radius:28px; padding:10px 18px; flex-grow:1; box-shadow: inset 0 1px 0 rgba(255,255,255,0.02), 0 6px 20px rgba(2,6,23,0.6); }
+
+.search-bar i {
+    color: var(--text-light);
+    margin-right: 10px;
+}
+
+.search-bar input { border:none; outline:none; background:none; font-family:var(--font-body); font-size:14px; color:var(--text); width:100%; }
+
+/* Botón de búsqueda arcoíris */
+.search-btn { border:none; border-radius:20px; padding:10px 24px; font-weight:700; color:#081022; cursor:pointer; background:var(--accent-neon); background-size:200% 100%; transition: background-position .45s ease, transform .12s ease; flex-shrink:0; }
+.search-btn:hover { transform: translateY(-2px); background-position:100% 0; }
+
+.cart-icon { font-size:18px; color:var(--text); background: rgba(255,255,255,0.03); border-radius:50%; width:40px; height:40px; display:grid; place-items:center; box-shadow: 0 6px 18px rgba(2,6,23,0.6); flex-shrink:0; }
+
+/* --- Categorías --- */
+.categories-nav {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+.category-item { text-decoration:none; color:var(--text-dim); background: transparent; padding:10px; border-radius:14px; font-weight:600; transition:all .18s; display:flex; flex-direction:column; align-items:center; gap:6px; width:86px; font-size:13px; }
+.category-item img { width:36px; height:36px; object-fit:contain; filter: drop-shadow(0 6px 20px rgba(141,228,255,0.06)); }
+.category-item:hover { transform: translateY(-6px); color:var(--text); }
+
+/* --- Sección Popular --- */
+.popular-section {
+    margin-bottom: 30px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 24px;
+    color: var(--text-color);
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-controls a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.control-btn {
+    background: white;
+    border: 1px solid var(--widget-bg);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    color: var(--text-light);
+}
+
+.book-carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto; 
+}
+
+.book-card { flex:0 0 160px; transition: transform .18s ease, box-shadow .18s ease; }
+.book-card img { width:100%; height:220px; object-fit:cover; border-radius:10px; box-shadow: 0 12px 40px rgba(11,15,26,0.6); margin-bottom:10px; }
+.book-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 18px 60px rgba(199,110,255,0.12); }
+.book-card h3 { font-size:14px; font-weight:600; color:var(--text); font-family:var(--font-display); }
+.book-card p { font-size:12px; color:var(--text-dim); }
+
+/* --- Banner Bestsellers --- */
+.bottom-content { display:flex; gap:30px; background: transparent; border-radius:16px; padding:20px; }
+
+.bestseller-banner {
+    flex-basis: 55%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.bestseller-banner .banner-img img { width:160px; border-radius:12px; box-shadow: 0 16px 40px rgba(11,15,26,0.6); }
+
+.bestseller-banner h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.bestseller-banner p {
+    color: var(--text-light);
+    font-size: 13px;
+    margin-bottom: 20px;
+    max-width: 300px;
+}
+
+.view-all-btn { background: var(--accent-neon); color:#081022; border:none; border-radius:18px; padding:10px 20px; font-weight:700; cursor:pointer; box-shadow: 0 12px 40px rgba(199,110,255,0.08); }
+
+.top-lists {
+    flex-basis: 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.list-item { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:14px; display:flex; align-items:center; gap:14px; box-shadow: 0 12px 30px rgba(2,6,23,0.6); }
+
+.list-item h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.list-item p {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+/* --- 3. Barra Lateral del Chat (MODIFICADA) --- */
+.chat-sidebar { width:320px; background: linear-gradient(180deg, rgba(255,111,216,0.02), rgba(141,228,255,0.01)); border-left:none; padding:20px; display:flex; flex-direction:column; border-radius:14px; margin:20px 20px 20px 0; box-shadow: 0 12px 36px rgba(2,6,23,0.6); height: calc(100vh - 40px); }
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.chat-header h3 {
+    font-size: 20px;
+}
+
+.chat-header i {
+    color: var(--text-light);
+    cursor: pointer;
+}
+
+.chat-support-link {
+    background-color: var(--widget-bg);
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.chat-support-link strong {
+    font-size: 14px;
+}
+
+.chat-support-link p {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.chat-window { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding:8px 0; }
+
+.chat-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 90%;
+}
+
+.chat-message p { padding:12px 14px; border-radius:12px; font-size:13px; line-height:1.45; }
+.chat-message.user { align-self:flex-end; }
+.chat-message.user p { background: linear-gradient(90deg, rgba(255,111,216,0.14), rgba(141,228,255,0.08)); color:var(--text); border-bottom-right-radius:4px; }
+.chat-message.bot { align-self:flex-start; }
+.chat-message.bot .message-content { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); color:var(--text); }
+
+.chat-message .avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+}
+
+/* === INICIO DE LAS REGLAS AÑADIDAS === */
+
+/* 1. Contenedor para el contenido del mensaje (texto + libros) */
+.message-content { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); color:var(--text); border-bottom-left-radius:4px; padding:12px 15px; border-radius:12px; font-size:13px; line-height:1.45; flex-grow:1; }
+
+/* 2. Contenedor para la imagen de los libros */
+.book-options {
+    margin-top: 10px; /* Espacio entre texto e imagen */
+}
+
+/* 3. Estilo para la imagen ÚNICA de los libros */
+.book-options img { width:100%; height:auto; object-fit:contain; border-radius:8px; display:block; box-shadow: 0 12px 30px rgba(11,15,26,0.6); }
+/* === FIN DE LAS REGLAS AÑADIDAS === */
+
+
+.chat-input {
+    display: flex;
+    align-items: center;
+    background-color: var(--widget-bg);
+    border-radius: 15px;
+    padding: 10px 15px;
+    margin-top: 20px;
+}
+
+.chat-input input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: none;
+    font-family: var(--font-family);
+    font-size: 13px;
+    margin: 0 10px;
+}
+
+.chat-input i {
+    color: var(--text-light);
+    cursor: pointer;
+}
+
+/* Regla para las imágenes de las listas */
+.list-item-img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
